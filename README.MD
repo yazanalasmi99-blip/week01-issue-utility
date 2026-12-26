@@ -8,3 +8,7 @@ python3 -m src.main
 
 ## Big-O Note
 find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.by_id).
+## Week 02 — Requirements and Design
+- Student: يزن وحيد العاسمي (`yazanalasmi99-blip`), Instructor/Collaborator: `GhostReaperXX`
+- Run locally: `python3 -m src.main`
+- Docs: [SRS](docs/week02/SRS.md), [Backlog](docs/week02/BACKLOG_AND_STORIES.md), [Mapping](docs/week02/REQUIREMENTS_MAPPING.md), [Diagrams](docs/week02/DIAGRAMS.md)
