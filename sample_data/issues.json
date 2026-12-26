@@ -1,0 +1,7 @@
+[
+  {"id": 1, "title": "Fix login bug", "priority": "high", "status": "open"},
+  {"id": 2, "title": "Add export CSV", "priority": "medium", "status": "in_progress"},
+  {"id": 1, "title": "Duplicate ID test", "priority": "low", "status": "open"},
+  {"id": 3, "title": "", "priority": "high", "status": "open"},
+  {"id": 4, "title": "Update docs", "priority": "urgent", "status": "closed"}
+]
