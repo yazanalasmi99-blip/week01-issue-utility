@@ -2,4 +2,5 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+.DS_Storeissues.db
 .DS_Store
