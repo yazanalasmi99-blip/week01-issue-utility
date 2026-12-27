@@ -14,3 +14,11 @@
 ```bash
 python3 -m pip install -r requirements.txt
 python3 -m uvicorn backend.main:app --reload --port 8001
+
+## Endpoints
+- GET /health
+- POST /issues
+- GET /issues
+- GET /issues/{issue_id}
+- PATCH /issues/{issue_id}
+- DELETE /issues/{issue_id}
