@@ -12,3 +12,8 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 - Student: يزن وحيد العاسمي (`yazanalasmi99-blip`), Instructor/Collaborator: `GhostReaperXX`
 - Run locally: `python3 -m src.main`
 - Docs: [SRS](docs/week02/SRS.md), [Backlog](docs/week02/BACKLOG_AND_STORIES.md), [Mapping](docs/week02/REQUIREMENTS_MAPPING.md), [Diagrams](docs/week02/DIAGRAMS.md)
+
+## Week 03 — Backend and Database
+
+- Stack: FastAPI, SQLAlchemy 2.x, SQLite, Pydantic v2
+- Docs: [Week 03 README](docs/week03/README.md)
