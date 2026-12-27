@@ -16,4 +16,5 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 ## Week 03 — Backend and Database
 
 - Stack: FastAPI, SQLAlchemy 2.x, SQLite, Pydantic v2
+- Run locally: `python3 -m uvicorn backend.main:app --reload --port 8001`
 - Docs: [Week 03 README](docs/week03/README.md)
