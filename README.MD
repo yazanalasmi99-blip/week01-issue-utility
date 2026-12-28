@@ -18,3 +18,8 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 - Stack: FastAPI, SQLAlchemy 2.x, SQLite, Pydantic v2
 - Run locally: `python3 -m uvicorn backend.main:app --reload --port 8001`
 - Docs: [Week 03 README](docs/week03/README.md)
+
+## Week 04 — Full-Stack Jinja2 UI
+- Templates & Styles: `templates/` (`base.html`, `index.html`, `issue_form.html`, `issue_detail.html`), `static/style.css`
+- UI Routes: `/`, `/issues/new`, `/issues/{id}`, update, delete (API under `/api/issues`)
+- Docs: [Week 04 README](docs/week04/README.md)
