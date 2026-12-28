@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Issue #{{ issue.id }} - Issue Utility{% endblock %}
+{% block content %}
+  {% if message %}
+    <div class="alert alert-{{ message_type or 'info' }}">{{ message }}</div>
+  {% endif %}
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="h4 mb-0">Issue #{{ issue.id }}</h1>
+        <span class="badge bg-secondary badge-status">{{ issue.status }}</span>
+      </div>
+      <p class="text-muted mb-0">Priority: {{ issue.priority }} | Created: {{ issue.created_at }}</p>
+    </div>
+  </div>
+
+  <form method="post" action="/issues/{{ issue.id }}/update" class="card shadow-sm p-4 mb-3">
+    <h2 class="h6 mb-3">Update Issue</h2>
+    <div class="mb-3">
+      <label class="form-label" for="title">Title</label>
+      <input id="title" name="title" type="text" class="form-control" required value="{{ issue.title }}">
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="priority">Priority</label>
+        <select id="priority" name="priority" class="form-select">
+          {% for p in ["low", "medium", "high"] %}
+            <option value="{{ p }}" {% if issue.priority == p %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-select">
+          {% for s in ["open", "in_progress", "closed"] %}
+            <option value="{{ s }}" {% if issue.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="/" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+  </form>
+
+  <form method="post" action="/issues/{{ issue.id }}/delete" onsubmit="return confirm('Delete this issue?');">
+    <button type="submit" class="btn btn-danger">Delete Issue</button>
+  </form>
+{% endblock %}
