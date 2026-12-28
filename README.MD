@@ -28,3 +28,8 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 - Dataset & Script: `ml/data/issues_dataset.csv`, `ml/train.py` (`python3 ml/train.py`)
 - Metrics & Error Analysis: `ml/metrics.json` (TF-IDF + Logistic Regression vs. baseline)
 - Docs: [Week 05 README](docs/week05/README.md)
+
+## Week 07 — Testing and Free Deployment
+- Tests: `tests/test_health.py`, `tests/test_api.py` (`PYTHONPATH=. pytest -q`)
+- CI: `.github/workflows/tests.yml` (GitHub Actions on `push` and `pull_request` to `main`)
+- Docs: [Week 07 README](docs/week07/README.md)
