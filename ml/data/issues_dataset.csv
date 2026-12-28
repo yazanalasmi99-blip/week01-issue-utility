@@ -1,0 +1,25 @@
+id,text,category,group_id
+1,Login fails with 500 error after password reset,bug,g1
+2,Session token expires immediately on refresh,auth,g2
+3,Add dark mode toggle to settings page,ui,g3
+4,SQLite foreign key lock during concurrent writes,database,g4
+5,Export issues list as CSV from dashboard,feature,g5
+6,Login fails with 500 error on password reset,bug,g1
+7,OAuth callback returns invalid state parameter,auth,g6
+8,Navbar wraps awkwardly on mobile screens,ui,g7
+9,Add index on issues created_at column,database,g8
+10,Allow bulk status update for selected issues,feature,g9
+11,Missing CSRF token on issue delete form,auth,g10
+12,Search box loses focus after typing two characters,ui,g11
+13,Database migration fails on fresh SQLite file,database,g12
+14,Support webhook notifications on closed issues,feature,g13
+15,Typos in issue detail status badge label,ui,g14
+16,Rate limiter blocks legitimate health checks,bug,g15
+17,JWT refresh endpoint returns 401 for valid user,auth,g16
+18,Add priority filter chip to main table,feature,g17
+19,Deadlock when deleting issue with comments,database,g18
+20,Broken image preview in comment attachment,bug,g19
+21,Remember me checkbox does not persist cookie,auth,g20
+22,Modal backdrop stays open after escape key,ui,g21
+23,Vacuum script times out on large table,database,g22
+24,Add keyboard shortcut to create new issue,feature,g23

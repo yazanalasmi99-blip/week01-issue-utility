@@ -1,0 +1,135 @@
+{
+  "seed": 42,
+  "train_rows": 17,
+  "test_rows": 7,
+  "baseline_accuracy": 0.0,
+  "baseline_macro_f1": 0.0,
+  "model_accuracy": 0.0,
+  "model_macro_f1": 0.0,
+  "classification_report": {
+    "auth": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "bug": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "database": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "feature": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "ui": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "accuracy": 0.0,
+    "macro avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    },
+    "weighted avg": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 7.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "errors": [
+    {
+      "id": 1,
+      "text": "Login fails with 500 error after password reset",
+      "true": "bug",
+      "pred": "ui"
+    },
+    {
+      "id": 4,
+      "text": "SQLite foreign key lock during concurrent writes",
+      "true": "database",
+      "pred": "ui"
+    },
+    {
+      "id": 6,
+      "text": "Login fails with 500 error on password reset",
+      "true": "bug",
+      "pred": "ui"
+    },
+    {
+      "id": 18,
+      "text": "Add priority filter chip to main table",
+      "true": "feature",
+      "pred": "ui"
+    },
+    {
+      "id": 19,
+      "text": "Deadlock when deleting issue with comments",
+      "true": "database",
+      "pred": "ui"
+    },
+    {
+      "id": 21,
+      "text": "Remember me checkbox does not persist cookie",
+      "true": "auth",
+      "pred": "ui"
+    },
+    {
+      "id": 24,
+      "text": "Add keyboard shortcut to create new issue",
+      "true": "feature",
+      "pred": "ui"
+    }
+  ]
+}

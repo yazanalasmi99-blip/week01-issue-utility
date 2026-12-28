@@ -23,3 +23,8 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 - Templates & Styles: `templates/` (`base.html`, `index.html`, `issue_form.html`, `issue_detail.html`), `static/style.css`
 - UI Routes: `/`, `/issues/new`, `/issues/{id}`, update, delete (API under `/api/issues`)
 - Docs: [Week 04 README](docs/week04/README.md)
+
+## Week 05 — Applied Machine Learning
+- Dataset & Script: `ml/data/issues_dataset.csv`, `ml/train.py` (`python3 ml/train.py`)
+- Metrics & Error Analysis: `ml/metrics.json` (TF-IDF + Logistic Regression vs. baseline)
+- Docs: [Week 05 README](docs/week05/README.md)
