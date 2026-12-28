@@ -17,6 +17,10 @@ app = FastAPI(title="Issue Management API", version="0.3.0")
 def health_check():
     return {"status": "ok"}
 
+@app.get("/")
+def root():
+    return {"status": "ok", "docs": "/docs", "health": "/health"}
+
 
 @app.post("/api/issues", response_model=IssueResponse, status_code=status.HTTP_201_CREATED)
 def create_issue(payload: IssueCreate, db: Session = Depends(get_db)):
