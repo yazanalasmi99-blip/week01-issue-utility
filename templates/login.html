@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login - Issue Utility{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Login or register</h1>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" action="/login" class="card shadow-sm p-4">
+    <label class="form-label" for="username">Username</label>
+    <input id="username" name="username" class="form-control mb-3" required>
+    <label class="form-label" for="password">Password (8+ characters)</label>
+    <input id="password" name="password" type="password" class="form-control mb-3" required>
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" name="action" value="login">Login</button>
+      <button class="btn btn-outline-secondary" name="action" value="register">Register</button>
+    </div>
+  </form>
+{% endblock %}

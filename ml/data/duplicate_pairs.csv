@@ -1,0 +1,21 @@
+title_a,title_b,duplicate
+Login button does not work,The login button is not working,1
+App crashes when saving a form,Saving a form makes the app crash,1
+Dark mode text is unreadable,Text cannot be read in dark mode,1
+Database is locked during writes,Writes fail because the database is locked,1
+Export issues as CSV,Add CSV export for issues,1
+Password reset link expired,Reset password link says it expired,1
+Page shows error 500 after submit,Error 500 appears after clicking submit,1
+Search returns no results,Search shows no results for existing titles,1
+Table does not fit mobile screen,Table overflows on small mobile screens,1
+User logged out after refresh,Refreshing the page logs the user out,1
+Login button does not work,Logo is stretched on wide screens,0
+App crashes when saving a form,Add email notifications,0
+Dark mode text is unreadable,Add a dark mode toggle,0
+Database is locked during writes,Missing index makes filtering slow,0
+Export issues as CSV,Delete button does not work,0
+Password reset link expired,Password is visible in the log,0
+Page shows error 500 after submit,Submit button overlaps the footer,0
+Search returns no results,Allow saving a search filter,0
+Table does not fit mobile screen,Duplicate rows in the users table,0
+User logged out after refresh,Add activity history for users,0

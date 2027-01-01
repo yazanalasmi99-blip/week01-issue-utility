@@ -10,7 +10,7 @@ class IssueCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     priority: PriorityType = "medium"
     status: StatusType = "open"
-    reporter_id: Optional[int] = Field(default=None, gt=0)
+    assignee_id: Optional[int] = Field(default=None, gt=0)
 
 
 class IssueUpdate(BaseModel):
@@ -27,4 +27,13 @@ class IssueResponse(BaseModel):
     priority: str
     status: str
     reporter_id: Optional[int]
+    assignee_id: Optional[int]
+    category: Optional[str]
+    confidence: Optional[float]
+    category_confirmed: bool
     created_at: datetime
+
+
+class Credentials(BaseModel):
+    username: str = Field(..., min_length=3, max_length=40, pattern=r"^[A-Za-z0-9_]+$")
+    password: str = Field(..., min_length=8, max_length=128)

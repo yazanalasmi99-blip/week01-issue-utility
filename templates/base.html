@@ -11,7 +11,10 @@
   <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
       <a class="navbar-brand" href="/">Issue Utility</a>
-      <a class="btn btn-outline-light btn-sm" href="/issues/new">New Issue</a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-light btn-sm" href="/issues/new">New Issue</a>
+        <form method="post" action="/logout"><button class="btn btn-outline-light btn-sm">Logout</button></form>
+      </div>
     </div>
   </nav>
   <main class="container pb-5">

@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
 from backend.db import Base
@@ -10,6 +10,7 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(80), unique=True, nullable=False, index=True)
+    password_hash = Column(String(200), nullable=False)
     role = Column(String(40), nullable=False, default="reporter")
 
     reported_issues = relationship(
@@ -27,6 +28,10 @@ class Issue(Base):
     priority = Column(String(20), nullable=False, default="medium")
     status = Column(String(20), nullable=False, default="open")
     reporter_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    assignee_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    category = Column(String(40), nullable=True)
+    confidence = Column(Float, nullable=True)
+    category_confirmed = Column(Boolean, nullable=False, default=False)
     created_at = Column(
         DateTime,
         nullable=False,

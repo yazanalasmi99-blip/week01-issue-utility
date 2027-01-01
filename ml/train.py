@@ -48,5 +48,7 @@ report = {
     "errors": errors,
 }
 
+import joblib
+joblib.dump(model, "ml/model.joblib")
 OUT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(json.dumps({k: report[k] for k in ["train_rows", "test_rows", "baseline_accuracy", "model_accuracy", "model_macro_f1", "errors"]}, indent=2))

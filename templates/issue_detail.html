@@ -18,6 +18,28 @@
     </div>
   </div>
 
+  {% if issue.category %}
+  <form method="post" action="/issues/{{ issue.id }}/category" class="card shadow-sm p-3 mb-3">
+    <p class="mb-2">Category: <strong>{{ issue.category }}</strong>
+      {% if issue.category_confirmed %}(confirmed by a person){% else %}
+      (predicted, confidence {{ "%.0f"|format(issue.confidence * 100) }}%, please confirm){% endif %}</p>
+    <div class="d-flex gap-2">
+      <select name="category" class="form-select" aria-label="Category">
+        {% for c in categories %}<option value="{{ c }}" {% if c == issue.category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-outline-primary">Confirm</button>
+    </div>
+  </form>
+  {% endif %}
+
+  {% if duplicates %}
+  <div class="alert alert-warning">Possible duplicates (you decide):
+    <ul class="mb-0">{% for other, score in duplicates %}
+      <li><a href="/issues/{{ other.id }}">#{{ other.id }} - {{ other.title }}</a> (similarity {{ score }})</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
   <form method="post" action="/issues/{{ issue.id }}/update" class="card shadow-sm p-4 mb-3">
     <h2 class="h6 mb-3">Update Issue</h2>
     <div class="mb-3">
