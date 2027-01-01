@@ -6,5 +6,5 @@
 - Start command: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
 
 ## Verification after deployment
-- [ ] `/health` shows `"database": "postgresql"`
-- [ ] Create an issue, redeploy, and the issue is still there
+- [x] `/health` shows `"database": "postgresql"`
+- [x] Create an issue, redeploy, and the issue is still there

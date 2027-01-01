@@ -1,50 +1,38 @@
-# Python Issue-Processing Utility (Week 01 Task)
+# DevInsight AI Lite
 
-- Student: Yazan Waheed Alasmi
-- GitHub Username: yazanalasmi99-blip
+A small issue tracker with login, category prediction and duplicate suggestions. Built week by week during field training.
 
-## How to Run
-python3 -m src.main
+- Student: Yazan Waheed Alasmi (`yazanalasmi99-blip`)
+- Instructor / collaborator: `GhostReaperXX`
+- Live: https://week01-issue-utility.onrender.com (free plan: the first request may take about a minute)
+- Health: https://week01-issue-utility.onrender.com/health
+- API docs: https://week01-issue-utility.onrender.com/docs
 
-## Big-O Note
-find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.by_id).
-## Week 02 — Requirements and Design
-- Student: يزن وحيد العاسمي (`yazanalasmi99-blip`), Instructor/Collaborator: `GhostReaperXX`
-- Run locally: `python3 -m src.main`
-- Docs: [SRS](docs/week02/SRS.md), [Backlog](docs/week02/BACKLOG_AND_STORIES.md), [Mapping](docs/week02/REQUIREMENTS_MAPPING.md), [Diagrams](docs/week02/DIAGRAMS.md)
+## Stack
+FastAPI, SQLAlchemy, Pydantic, Jinja2, PostgreSQL (Neon) online and SQLite locally, Argon2, scikit-learn, GitHub Actions, Render.
 
-## Week 03 — Backend and Database
+## Run locally (Python 3.12)
+```bash
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload
+```
+Open http://127.0.0.1:8000 and register. See `.env.example` for `SECRET_KEY`.
 
-- Stack: FastAPI, SQLAlchemy 2.x, SQLite, Pydantic v2
-- Run locally: `python3 -m uvicorn backend.main:app --reload --port 8001`
-- Docs: [Week 03 README](docs/week03/README.md)
+Tests: `PYTHONPATH=. pytest -q`
 
-## Week 04 — Full-Stack Jinja2 UI
-- Templates & Styles: `templates/` (`base.html`, `index.html`, `issue_form.html`, `issue_detail.html`), `static/style.css`
-- UI Routes: `/`, `/issues/new`, `/issues/{id}`, update, delete (API under `/api/issues`)
-- Docs: [Week 04 README](docs/week04/README.md)
-
-## Week 05 — Applied Machine Learning
-- Dataset & Script: `ml/data/issues_dataset.csv`, `ml/train.py` (`python3 ml/train.py`)
-- Metrics & Error Analysis: `ml/metrics.json` (TF-IDF + Logistic Regression vs. baseline)
-- Docs: [Week 05 README](docs/week05/README.md)
-
-## Week 07 — Testing and Free Deployment
-- Tests: `tests/test_health.py`, `tests/test_api.py` (`PYTHONPATH=. pytest -q`)
-- CI: `.github/workflows/tests.yml` (GitHub Actions on `push` and `pull_request` to `main`)
-- Docs: [Week 07 README](docs/week07/README.md)
-
-## Week 04 screenshots
-- [create](screen/create.png), [edit](screen/edit.png), [status](screen/status.png), [filter](screen/filter.png)
-
-## Week 06: Secure AI Integration
-- Argon2 login, access rule (reporter, assignee or admin), category prediction with confirmation, duplicate suggestions
-- Set `SECRET_KEY` (see `.env.example`). Docs: [Week 06](docs/week06/README.md)
+## Work by week
+| Week | Topic | Work |
+|---|---|---|
+| 1 | Python utility | [src](src) (run: `python -m src.main`). `find_by_id` is O(1) on average using a dictionary. |
+| 2 | Requirements and design | [SRS](docs/week02/SRS.md), [Backlog](docs/week02/BACKLOG_AND_STORIES.md), [Mapping](docs/week02/REQUIREMENTS_MAPPING.md), [Diagrams](docs/week02/DIAGRAMS.md) |
+| 3 | Backend and database | [backend](backend), [notes](docs/week03/README.md) |
+| 4 | Web UI | [templates](templates). Screens: [create](screen/create.png), [edit](screen/edit.png), [status](screen/status.png), [filter](screen/filter.png) |
+| 5 | Machine learning | [ml](ml), [metrics](ml/metrics.json), [notes](docs/week05/README.md) |
+| 6 | Secure AI integration | [notes](docs/week06/README.md). Screens: [prediction](prediction.png), [duplicate](duplicate.png) |
+| 7 | Testing and deployment | [tests](tests), [notes](docs/week07/README.md). Proof: [before](before.png), [after](after.png), [deploy](deploy.png) |
 
 ## Known limits
-- Model accuracy is low (48% on 25 held-out fictional titles); a person must confirm the category.
+- Model accuracy is low (48% on 25 held-out fictional titles, baseline 20%); a person must confirm the category.
+- The dataset is small and synthetic, written with AI assistance.
 - No separate CSRF token (the session cookie is SameSite=Strict) and no login rate limit.
 - Anyone logged in can read all issues.
-
-## Week 06 screenshots
-- [prediction](prediction.png), [duplicate](duplicate.png)
