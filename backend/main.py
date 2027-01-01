@@ -98,7 +98,8 @@ def signed_in(request: Request, user: User, response):
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "model_loaded": ai.model is not None}
+    return {"status": "ok", "model_loaded": ai.model is not None,
+            "database": engine.dialect.name}
 
 
 # ---------- API ----------

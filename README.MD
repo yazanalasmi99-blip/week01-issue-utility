@@ -42,7 +42,9 @@ find_by_id(issue_id) runs in O(1) average time using a Python dictionary (self.b
 - Set `SECRET_KEY` (see `.env.example`). Docs: [Week 06](docs/week06/README.md)
 
 ## Known limits
-- Data is stored in local SQLite, not Neon yet, so it is lost when Render restarts.
 - Model accuracy is low (48% on 25 held-out fictional titles); a person must confirm the category.
 - No separate CSRF token (the session cookie is SameSite=Strict) and no login rate limit.
 - Anyone logged in can read all issues.
+
+## Week 06 screenshots
+- [prediction](prediction.png), [duplicate](duplicate.png)

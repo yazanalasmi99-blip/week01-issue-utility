@@ -6,7 +6,7 @@ from backend.db import Base
 
 
 class User(Base):
-    __tablename__ = "users"
+    __tablename__ = "di_users"
 
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(80), unique=True, nullable=False, index=True)
@@ -21,14 +21,14 @@ class User(Base):
 
 
 class Issue(Base):
-    __tablename__ = "issues"
+    __tablename__ = "di_issues"
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(200), nullable=False)
     priority = Column(String(20), nullable=False, default="medium")
     status = Column(String(20), nullable=False, default="open")
-    reporter_id = Column(Integer, ForeignKey("users.id"), nullable=True)
-    assignee_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    reporter_id = Column(Integer, ForeignKey("di_users.id"), nullable=True)
+    assignee_id = Column(Integer, ForeignKey("di_users.id"), nullable=True)
     category = Column(String(40), nullable=True)
     confidence = Column(Float, nullable=True)
     category_confirmed = Column(Boolean, nullable=False, default=False)
@@ -51,12 +51,12 @@ class Issue(Base):
 
 
 class IssueEvent(Base):
-    __tablename__ = "issue_events"
+    __tablename__ = "di_issue_events"
 
     id = Column(Integer, primary_key=True, index=True)
     issue_id = Column(
         Integer,
-        ForeignKey("issues.id", ondelete="CASCADE"),
+        ForeignKey("di_issues.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
