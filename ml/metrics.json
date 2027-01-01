@@ -1,134 +1,170 @@
 {
   "seed": 42,
-  "train_rows": 17,
-  "test_rows": 7,
-  "baseline_accuracy": 0.0,
-  "baseline_macro_f1": 0.0,
-  "model_accuracy": 0.0,
-  "model_macro_f1": 0.0,
+  "train_rows": 75,
+  "test_rows": 25,
+  "baseline_accuracy": 0.2,
+  "baseline_macro_f1": 0.0667,
+  "model_accuracy": 0.48,
+  "model_macro_f1": 0.411,
   "classification_report": {
     "auth": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1-score": 0.25,
+      "support": 5.0
     },
     "bug": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 2.0
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1-score": 0.4,
+      "support": 5.0
     },
     "database": {
       "precision": 0.0,
       "recall": 0.0,
       "f1-score": 0.0,
-      "support": 2.0
+      "support": 5.0
     },
     "feature": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 2.0
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1-score": 0.8333333333333334,
+      "support": 5.0
     },
     "ui": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 0.0
+      "precision": 0.4444444444444444,
+      "recall": 0.8,
+      "f1-score": 0.5714285714285714,
+      "support": 5.0
     },
-    "accuracy": 0.0,
+    "accuracy": 0.48,
     "macro avg": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 7.0
+      "precision": 0.3784126984126984,
+      "recall": 0.4800000000000001,
+      "f1-score": 0.4109523809523809,
+      "support": 25.0
     },
     "weighted avg": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 7.0
+      "precision": 0.3784126984126984,
+      "recall": 0.48,
+      "f1-score": 0.41095238095238096,
+      "support": 25.0
     }
   },
   "confusion_matrix": [
     [
+      1,
+      1,
+      1,
       0,
-      0,
+      2
+    ],
+    [
+      2,
+      2,
       0,
       0,
       1
     ],
     [
       0,
+      2,
       0,
-      0,
-      0,
+      1,
       2
     ],
     [
       0,
       0,
       0,
-      0,
-      2
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      2
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
+      5,
       0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      4
     ]
   ],
   "errors": [
     {
-      "id": 1,
-      "text": "Login fails with 500 error after password reset",
-      "true": "bug",
-      "pred": "ui"
-    },
-    {
-      "id": 4,
-      "text": "SQLite foreign key lock during concurrent writes",
+      "id": 67,
+      "text": "Deadlock happens when two transactions update one row",
       "true": "database",
-      "pred": "ui"
+      "pred": "bug"
     },
     {
-      "id": 6,
-      "text": "Login fails with 500 error on password reset",
+      "id": 2,
+      "text": "Page shows error 500 after clicking submit",
       "true": "bug",
-      "pred": "ui"
+      "pred": "auth"
     },
     {
-      "id": 18,
-      "text": "Add priority filter chip to main table",
-      "true": "feature",
-      "pred": "ui"
+      "id": 35,
+      "text": "Session cookie is missing the secure flag",
+      "true": "auth",
+      "pred": "bug"
     },
     {
-      "id": 19,
-      "text": "Deadlock when deleting issue with comments",
-      "true": "database",
-      "pred": "ui"
-    },
-    {
-      "id": 21,
-      "text": "Remember me checkbox does not persist cookie",
+      "id": 28,
+      "text": "Token is not refreshed before it expires",
       "true": "auth",
       "pred": "ui"
     },
     {
-      "id": 24,
-      "text": "Add keyboard shortcut to create new issue",
-      "true": "feature",
+      "id": 69,
+      "text": "Missing index makes status filtering slow",
+      "true": "database",
+      "pred": "bug"
+    },
+    {
+      "id": 27,
+      "text": "Two factor code is rejected although it is valid",
+      "true": "auth",
+      "pred": "ui"
+    },
+    {
+      "id": 12,
+      "text": "Server stops responding after many requests",
+      "true": "bug",
+      "pred": "auth"
+    },
+    {
+      "id": 55,
+      "text": "Success message disappears too quickly to read",
+      "true": "ui",
+      "pred": "feature"
+    },
+    {
+      "id": 78,
+      "text": "Connection to PostgreSQL times out every morning",
+      "true": "database",
+      "pred": "feature"
+    },
+    {
+      "id": 33,
+      "text": "Sign in with Google fails with invalid state",
+      "true": "auth",
+      "pred": "database"
+    },
+    {
+      "id": 80,
+      "text": "Table size grows because old logs are never purged",
+      "true": "database",
+      "pred": "ui"
+    },
+    {
+      "id": 64,
+      "text": "Duplicate rows are created in the users table",
+      "true": "database",
+      "pred": "ui"
+    },
+    {
+      "id": 9,
+      "text": "Date is displayed one day earlier than selected",
+      "true": "bug",
       "pred": "ui"
     }
   ]

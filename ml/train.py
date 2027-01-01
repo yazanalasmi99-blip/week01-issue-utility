@@ -5,7 +5,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 
 SEED = 42
@@ -13,8 +13,8 @@ DATA_PATH = Path("ml/data/issues_dataset.csv")
 OUT_PATH = Path("ml/metrics.json")
 
 df = pd.read_csv(DATA_PATH).dropna(subset=["text", "category", "group_id"])
-splitter = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=SEED)
-train_idx, test_idx = next(splitter.split(df, df["category"], groups=df["group_id"]))
+splitter = StratifiedShuffleSplit(n_splits=1, test_size=0.25, random_state=SEED)
+train_idx, test_idx = next(splitter.split(df, df["category"]))
 
 train_df = df.iloc[train_idx]
 test_df = df.iloc[test_idx]

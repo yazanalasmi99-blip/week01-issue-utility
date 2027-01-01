@@ -1,25 +1,101 @@
 id,text,category,group_id
-1,Login fails with 500 error after password reset,bug,g1
-2,Session token expires immediately on refresh,auth,g2
-3,Add dark mode toggle to settings page,ui,g3
-4,SQLite foreign key lock during concurrent writes,database,g4
-5,Export issues list as CSV from dashboard,feature,g5
-6,Login fails with 500 error on password reset,bug,g1
-7,OAuth callback returns invalid state parameter,auth,g6
-8,Navbar wraps awkwardly on mobile screens,ui,g7
-9,Add index on issues created_at column,database,g8
-10,Allow bulk status update for selected issues,feature,g9
-11,Missing CSRF token on issue delete form,auth,g10
-12,Search box loses focus after typing two characters,ui,g11
-13,Database migration fails on fresh SQLite file,database,g12
-14,Support webhook notifications on closed issues,feature,g13
-15,Typos in issue detail status badge label,ui,g14
-16,Rate limiter blocks legitimate health checks,bug,g15
-17,JWT refresh endpoint returns 401 for valid user,auth,g16
-18,Add priority filter chip to main table,feature,g17
-19,Deadlock when deleting issue with comments,database,g18
-20,Broken image preview in comment attachment,bug,g19
-21,Remember me checkbox does not persist cookie,auth,g20
-22,Modal backdrop stays open after escape key,ui,g21
-23,Vacuum script times out on large table,database,g22
-24,Add keyboard shortcut to create new issue,feature,g23
+1,App crashes when saving an empty form,bug,g1
+2,Page shows error 500 after clicking submit,bug,g2
+3,Export button does nothing when clicked,bug,g3
+4,Application freezes while uploading a large file,bug,g4
+5,Wrong total count shown in the summary report,bug,g5
+6,Crash on startup when config file is missing,bug,g6
+7,Saved changes disappear after refreshing the page,bug,g7
+8,Notification email is sent twice for one action,bug,g8
+9,Date is displayed one day earlier than selected,bug,g9
+10,Search returns no results for existing titles,bug,g10
+11,Error message appears even though the save succeeded,bug,g11
+12,Server stops responding after many requests,bug,g12
+13,Filter reset button throws an exception,bug,g13
+14,Deleted item still appears in the list,bug,g14
+15,Pagination skips the second page of results,bug,g15
+16,Memory usage keeps growing until the app crashes,bug,g16
+17,Attachment download returns a broken file,bug,g17
+18,Sorting by date gives the wrong order,bug,g18
+19,Form submits twice when pressing enter,bug,g19
+20,Unhandled exception when the title contains emoji,bug,g20
+21,Cannot log in with a correct password,auth,g21
+22,Password reset link says it has expired immediately,auth,g22
+23,User is logged out after every page refresh,auth,g23
+24,Account gets locked after a single failed login,auth,g24
+25,Regular user can open the admin panel,auth,g25
+26,Session stays active after logout,auth,g26
+27,Two factor code is rejected although it is valid,auth,g27
+28,Token is not refreshed before it expires,auth,g28
+29,Registration accepts a password of one character,auth,g29
+30,Login page accepts a disabled account,auth,g30
+31,User can edit another user's issue without permission,auth,g31
+32,Forgot password email never arrives for registered accounts,auth,g32
+33,Sign in with Google fails with invalid state,auth,g33
+34,Permission denied for a manager who has access,auth,g34
+35,Session cookie is missing the secure flag,auth,g35
+36,API accepts requests without an access token,auth,g36
+37,Role change does not apply until next login,auth,g37
+38,Password is visible in the login request log,auth,g38
+39,Remember me option does not keep the user signed in,auth,g39
+40,Unauthorized error when a valid user views their profile,auth,g40
+41,Submit button overlaps the footer on mobile,ui,g41
+42,Text is unreadable in dark mode,ui,g42
+43,Table does not fit on small screens,ui,g43
+44,Dropdown menu opens behind the modal window,ui,g44
+45,Icons are misaligned in the navigation bar,ui,g45
+46,Font size is too small on the settings page,ui,g46
+47,Loading spinner is not centered,ui,g47
+48,Color contrast of the warning banner is too low,ui,g48
+49,Form labels are cut off in Arabic layout,ui,g49
+50,Sidebar cannot be collapsed on tablet,ui,g50
+51,Tooltip covers the button it describes,ui,g51
+52,Spacing between cards is inconsistent,ui,g52
+53,Focus outline is invisible for keyboard users,ui,g53
+54,Logo is stretched on wide screens,ui,g54
+55,Success message disappears too quickly to read,ui,g55
+56,Long titles break the card layout,ui,g56
+57,Checkbox and its label are on different lines,ui,g57
+58,Scrollbar appears twice on the dashboard,ui,g58
+59,Hover color makes the link text vanish,ui,g59
+60,Header hides the first row of the list,ui,g60
+61,Query on the issues table takes ten seconds,database,g61
+62,Foreign key constraint fails when inserting a record,database,g62
+63,Database is locked during concurrent writes,database,g63
+64,Duplicate rows are created in the users table,database,g64
+65,Migration fails because the column already exists,database,g65
+66,Connection pool runs out under load,database,g66
+67,Deadlock happens when two transactions update one row,database,g67
+68,Data is lost after the database restarts,database,g68
+69,Missing index makes status filtering slow,database,g69
+70,Cascade delete does not remove related comments,database,g70
+71,Timestamp column stores local time instead of UTC,database,g71
+72,Backup restore fails with a schema mismatch,database,g72
+73,Transaction is not rolled back after an error,database,g73
+74,Null values are saved in a required column,database,g74
+75,Arabic text is stored as question marks in the table,database,g75
+76,SQL query returns records from deleted projects,database,g76
+77,Primary key sequence is out of sync after import,database,g77
+78,Connection to PostgreSQL times out every morning,database,g78
+79,Schema change broke the join between issues and users,database,g79
+80,Table size grows because old logs are never purged,database,g80
+81,Add an option to export issues as CSV,feature,g81
+82,Please support attaching screenshots to an issue,feature,g82
+83,Allow users to assign an issue to a teammate,feature,g83
+84,It would be useful to have email notifications,feature,g84
+85,Add a dark mode toggle to settings,feature,g85
+86,Provide a dashboard with charts of open issues,feature,g86
+87,Allow bulk closing of several issues at once,feature,g87
+88,Add due dates and reminders for tasks,feature,g88
+89,Support tags so issues can be grouped,feature,g89
+90,Would like keyboard shortcuts for common actions,feature,g90
+91,Add comments section under each issue,feature,g91
+92,Enable saving a custom search filter,feature,g92
+93,Integrate with GitHub to link commits,feature,g93
+94,Add an Arabic language option,feature,g94
+95,Allow sorting issues by priority,feature,g95
+96,Request a public API for reporting issues,feature,g96
+97,Add an activity history for every issue,feature,g97
+98,Let admins archive old projects,feature,g98
+99,Suggest similar issues while typing a title,feature,g99
+100,Provide a weekly summary report for managers,feature,g100
