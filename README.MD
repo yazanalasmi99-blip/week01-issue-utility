@@ -23,7 +23,7 @@ Tests: `PYTHONPATH=. pytest -q`
 ## Work by week
 | Week | Topic | Work |
 |---|---|---|
-| 1 | Python utility | [src](src) (run: `python -m src.main`). `find_by_id` is O(1) on average using a dictionary. |
+| 1 | Python utility | [sample output](docs/week01/README.md), [src](src) (run: `python -m src.main`). `find_by_id` is O(1) on average using a dictionary. |
 | 2 | Requirements and design | [SRS](docs/week02/SRS.md), [Backlog](docs/week02/BACKLOG_AND_STORIES.md), [Mapping](docs/week02/REQUIREMENTS_MAPPING.md), [Diagrams](docs/week02/DIAGRAMS.md) |
 | 3 | Backend and database | [backend](backend), [notes](docs/week03/README.md) |
 | 4 | Web UI | [templates](templates). Screens: [create](screen/create.png), [edit](screen/edit.png), [status](screen/status.png), [filter](screen/filter.png) |

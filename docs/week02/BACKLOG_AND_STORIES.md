@@ -1,9 +1,12 @@
-# User Stories, Acceptance Criteria & Prioritized Backlog
+# User stories and prioritized backlog
 
-| Priority | ID | User Story | Acceptance Criteria |
-| :--- | :--- | :--- | :--- |
-| P1 | US-01 | As a reporter, I want to submit an issue with ID, title, priority, and status. | Valid item appears in issues list and summary increments status count. |
-| P1 | US-02 | As a reviewer, I want invalid or duplicate records skipped safely. | Duplicate ID, blank title, or invalid priority is skipped and listed under Errors. |
-| P2 | US-03 | As a triage engineer, I want issues sorted by priority. | high items appear before medium, then low, breaking ties by ID. |
-| P2 | US-04 | As a support agent, I want fast ID lookup and title search. | find_by_id returns match in O(1) avg; search_by_title filters case-insensitively. |
-| P3 | US-05 | As a maintainer, I want planned API and DB persistence. | Documented for later weeks with clear boundaries. |
+| Priority | ID | Story | Acceptance criteria | Requirements | State |
+|---|---|---|---|---|---|
+| P1 | US-01 | As a reporter, I want to submit an issue | It appears in the list; an empty title is rejected | FR-05 | Done |
+| P1 | US-02 | As a user, I want to log in | A wrong password is refused; logged-out users see the login page | FR-06 | Done |
+| P1 | US-03 | As a reporter, I want to move an issue through statuses | The new status is shown and saved | FR-05 | Done |
+| P1 | US-04 | As an owner, I want others blocked from editing my issue | Another user gets 403 | FR-07 | Done |
+| P2 | US-05 | As a reviewer, I want to search and filter | Only matching issues are listed | FR-03 | Done |
+| P2 | US-06 | As a reporter, I want a suggested category | Category and confidence are shown and can be confirmed | FR-08 | Done |
+| P2 | US-07 | As a reviewer, I want duplicate hints | Similar open issues are listed with a score | FR-09 | Done |
+| P3 | US-08 | As a maintainer, I want login rate limiting | Repeated failures are blocked | none | Not done |

@@ -1,13 +1,13 @@
-# Requirements to Features Mapping
+# Requirements to features
 
-| Requirement ID | Planned Feature / Module | Status |
-| :--- | :--- | :--- |
-| FR-01 | src/processor.py (load_from_json, _validate) | Implemented |
-| FR-02 | src/processor.py (find_by_id, by_id) | Implemented |
-| FR-03 | src/processor.py (search_by_title, summary) | Implemented |
-| FR-04 | src/processor.py (sorted_by_priority) | Implemented |
-| FR-05 | API layer and DB persistence | Planned |
-| NFR-01 | Dictionary lookup (O(1) avg) and batch load | Implemented |
-| NFR-02 | Validation rules and error log | Implemented |
-| NFR-03 | Package structure (src/, docs/) | In Progress |
-| NFR-04 | .gitignore and repo hygiene | Implemented |
+| Requirement | Feature | Status |
+|---|---|---|
+| FR-01 to FR-04 | `src/processor.py` | Implemented |
+| FR-05 | `backend/main.py`, `backend/models.py` | Implemented |
+| FR-06, FR-07 | `backend/auth.py` | Implemented |
+| FR-08, FR-09 | `backend/ai.py` | Implemented |
+| NFR-01 | `by_id` dictionary | Implemented |
+| NFR-02 | `backend/schemas.py` | Implemented |
+| NFR-03 | `backend/auth.py` | Implemented |
+| NFR-04 | `.gitignore` | Implemented |
+| NFR-05 | Neon PostgreSQL | Implemented |

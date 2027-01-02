@@ -1,14 +1,33 @@
-# Software Requirements Specification (SRS) — Week 02
+# Software Requirements Specification
 
-## 1. Functional Requirements
-- FR-01: Load issue records from JSON, trim whitespace, normalize priority/status, and skip invalid or duplicate IDs with logged errors.
-- FR-02: Retrieve an issue by ID using an indexed dictionary (by_id).
-- FR-03: Search issues by case-insensitive title keyword and summarize counts by status.
-- FR-04: Sort issues by priority rank (high > medium > low) and secondary ID.
-- FR-05: Planned API endpoints and relational persistence for multi-user workflows.
+Revised at final delivery so the requirements match the whole system.
 
-## 2. Non-Functional Requirements
-- NFR-01: find_by_id averages O(1) time complexity; sample batch processing completes in under 2 seconds locally.
-- NFR-02: Reject non-positive/boolean IDs, duplicate IDs, empty titles, and invalid priority/status values without crashing.
-- NFR-03: Maintain clear separation between models, processor logic, CLI entry point, and docs (Python 3.9+).
-- NFR-04: Keep credentials, private data, and virtual environments out of Git.
+## Users and main workflow
+- Reporter: registers, submits issues, updates their own.
+- Assignee: updates issues assigned to them (assignment is set through the API).
+- Admin: can change any issue.
+
+Workflow: log in, submit an issue, confirm the suggested category, check duplicates, move it from open to in_progress to closed.
+Unsuccessful actions: empty title (422), not logged in (401), editing another user's issue (403), unknown ID (404).
+
+## Functional requirements
+| ID | Requirement |
+|---|---|
+| FR-01 | Load JSON records, and skip invalid or duplicate IDs with a logged error |
+| FR-02 | Find an issue by ID |
+| FR-03 | Search by title and summarize by status |
+| FR-04 | Sort by priority, then ID |
+| FR-05 | Create, read, update and delete issues stored in a relational database |
+| FR-06 | Register and log in |
+| FR-07 | Only the reporter, assignee or admin can change an issue |
+| FR-08 | Suggest a category that a person can confirm or change |
+| FR-09 | Suggest up to 3 possible duplicates among open issues |
+
+## Nonfunctional requirements
+| ID | Requirement |
+|---|---|
+| NFR-01 | ID lookup in the utility is O(1) on average |
+| NFR-02 | Titles are 1 to 200 characters; priority and status accept fixed values only |
+| NFR-03 | Passwords are stored as Argon2 hashes |
+| NFR-04 | Secrets and virtual environments are kept out of Git |
+| NFR-05 | Data survives a redeploy |

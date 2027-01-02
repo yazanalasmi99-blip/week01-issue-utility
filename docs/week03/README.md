@@ -1,69 +1,46 @@
-# Week 03 - Backend & Database
+# Week 03: Backend and database
 
-## Stack
-- FastAPI (`backend/main.py`)
-- SQLAlchemy 2.x + SQLite (`backend/db.py`, `backend/models.py`)
-- Pydantic v2 (`backend/schemas.py`)
-
-## Database Setup & Schema
-- Local SQLite database is initialized automatically when FastAPI starts (`backend/db.py`), with `PRAGMA foreign_keys=ON`.
-- Tables:
-  - `users`: `id`, `username`, `role`
-  - `issues`: `id`, `title`, `priority`, `status`, `reporter_id`, `created_at`
-  - `issue_events`: `id`, `issue_id`, `action`, `created_at` (with cascade delete)
-
-## Run & Test
+## Setup (Python 3.12)
 ```bash
-python3 -m pip install -r requirements.txt
-python3 -m uvicorn backend.main:app --reload --port 8001
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --reload
 ```
+Tables are created on startup. Without `DATABASE_URL` a local SQLite file is used. Interactive docs: `/docs`.
 
-## Endpoints
-- `GET /health`
-- `POST /issues`
-- `GET /issues`
-- `GET /issues/{issue_id}`
-- `PATCH /issues/{issue_id}`
-- `DELETE /issues/{issue_id}`
+Models: `backend/models.py` (storage), `backend/schemas.py` (requests and responses). The server controls `id`, `reporter_id`, `category`, `confidence` and `created_at`.
 
-## Example Requests & Responses
+## Recorded requests and responses (local SQLite)
+### GET /health
+Response 200: `{"status":"ok","model_loaded":true,"database":"sqlite"}`
 
-### 1. Health Check (`GET /health`)
-- Response `200 OK`: `{"status":"ok"}`
+### POST /api/register
+Request: `{"username": "demo", "password": "<8+ characters>"}`
+Response 201: `{"id":1}`
 
-### 2. Create Issue (`POST /issues`)
-- Request body:
-```json
-{
-  "title": "Login bug",
-  "priority": "high",
-  "status": "open"
-}
-```
-- Response `201 Created`:
-```json
-{
-  "id": 2,
-  "title": "Login bug",
-  "priority": "high",
-  "status": "open",
-  "reporter_id": null,
-  "created_at": "2026-12-27T00:15:04.684325"
-}
-```
+### POST /api/issues
+Request: `{"title": "Login bug", "priority": "high"}`
+Response 201: `{"id":1,"title":"Login bug","priority":"high","status":"open","reporter_id":1,"assignee_id":null,"category":"auth","confidence":0.341,"category_confirmed":false,"created_at":"2027-01-01T23:59:55.380545"}`
 
-### 3. List Issues (`GET /issues`)
-- Response `200 OK`: list of issue objects (supports query filtering).
+### GET /api/issues
+Response 200: `[{"id":1,"title":"Login bug","priority":"high","status":"open","reporter_id":1,"assignee_id":null,"category":"auth","confidence":0.341,"category_confirmed":false,"created_at":"2027-01-01T23:59:55.380545"}]`
 
-### 4. Get Single Issue (`GET /issues/{issue_id}`)
-- Valid ID -> `200 OK` with issue JSON.
-- Unknown ID (e.g. `999999`) -> `404 Not Found`.
+### PATCH /api/issues/1
+Request: `{"status": "closed"}`
+Response 200: `{"id":1,"title":"Login bug","priority":"high","status":"closed","reporter_id":1,"assignee_id":null,"category":"auth","confidence":0.341,"category_confirmed":false,"created_at":"2027-01-01T23:59:55.380545"}`
 
-### 5. Update Issue (`PATCH /issues/{issue_id}`)
-- Request body example: `{"status": "closed"}` -> `200 OK` with updated issue JSON.
+### POST /api/issues
+Request: `{"title": ""}`
+Response 422: `{"detail":[{"type":"string_too_short","loc":["body","title"],"msg":"String should have at least 1 character","input":"","ctx":{"min_length":1}}]}`
 
-### 6. Delete Issue (`DELETE /issues/{issue_id}`)
-- Valid ID -> `200 OK` / `204 No Content` (cascades related `issue_events`).
+### GET /api/issues/999999
+Response 404: `{"detail":"Issue not found"}`
 
-### 7. Validation Error (`422 Unprocessable Entity`)
-- Missing required fields or invalid types on `POST /issues` -> `422` validation error details.
+## After restarting the app
+
+### GET /api/issues/1
+Response 200: `{"id":1,"title":"Login bug","priority":"high","status":"closed","reporter_id":1,"assignee_id":null,"category":"auth","confidence":0.341,"category_confirmed":false,"created_at":"2027-01-01T23:59:55.380545"}`
+
+### DELETE /api/issues/1
+Response 204: (empty)
+
