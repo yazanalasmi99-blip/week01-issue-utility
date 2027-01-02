@@ -30,7 +30,7 @@ Tests: `PYTHONPATH=. pytest -q`
 | 5 | Machine learning | [ml](ml), [metrics](ml/metrics.json), [notes](docs/week05/README.md) |
 | 6 | Secure AI integration | [notes](docs/week06/README.md). Screens: [prediction](prediction.png), [duplicate](duplicate.png) |
 | 7 | Testing and deployment | [tests](tests), [notes](docs/week07/README.md). Proof: [before](before.png), [after](after.png), [deploy](deploy.png) |
-| 8 | Final delivery | [Week 08](docs/week08/README.md), release v1.0.0 |
+| 8 | Final delivery | [Week 08](docs/week08/README.md), release v1.0.1 |
 
 ## Known limits
 - Model accuracy is low (48% on 25 held-out fictional titles, baseline 20%); a person must confirm the category.
