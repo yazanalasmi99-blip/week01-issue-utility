@@ -1,4 +1,4 @@
-# Week 08: Final Capstone Delivery (release v1.0.0)
+# Week 08: Final Capstone Delivery (release v1.0.2)
 
 Live: https://week01-issue-utility.onrender.com
 
